@@ -4,7 +4,7 @@ import StaticPageLayout from "../../components/StaticPageLayout";
 const posts = [
   {
     title: "NexTalk Public Beta Is Here",
-    excerpt: "After months of development and testing with thousands of early adopters, we're thrilled to open NexTalk to everyone. Here's what's new and what's next.",
+    excerpt: "After months of development and testing, we're thrilled to open NexTalk to everyone. Here's what's new and what's next.",
     date: "April 10, 2026",
     readTime: "4 min read",
     category: "Announcements",
@@ -41,14 +41,6 @@ const posts = [
     readTime: "7 min read",
     category: "Guides",
     catColor: "bg-rose-50 text-rose-600 border-rose-200",
-  },
-  {
-    title: "Our Remote-First Culture: Building NexTalk Across 12 Time Zones",
-    excerpt: "How our globally distributed team collaborates, communicates, and ships products. Spoiler: we use NexTalk.",
-    date: "February 5, 2026",
-    readTime: "5 min read",
-    category: "Culture",
-    catColor: "bg-cyan-50 text-cyan-600 border-cyan-200",
   },
 ];
 

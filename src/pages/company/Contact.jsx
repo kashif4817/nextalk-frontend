@@ -1,11 +1,9 @@
 import { useState } from "react";
-import { Mail, MessageCircle, MapPin, Send, ArrowRight } from "lucide-react";
+import { Mail, Send, ArrowRight } from "lucide-react";
 import StaticPageLayout from "../../components/StaticPageLayout";
 
 const contactInfo = [
   { icon: Mail, label: "Email", value: "hello@nextalk.app", description: "For general inquiries and partnerships" },
-  { icon: MessageCircle, label: "Live Chat", value: "Available 24/7", description: "Get instant help from our support team" },
-  { icon: MapPin, label: "Office", value: "Remote-first, worldwide", description: "Our team works across 12 time zones" },
 ];
 
 const Contact = () => {

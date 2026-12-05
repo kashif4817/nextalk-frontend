@@ -21,7 +21,7 @@ const openings = [
     team: "Engineering",
     location: "Remote",
     type: "Full-time",
-    description: "Design and scale our real-time messaging infrastructure handling millions of concurrent connections.",
+    description: "Design and scale our real-time messaging infrastructure.",
   },
   {
     title: "Security Engineer",
@@ -42,7 +42,7 @@ const openings = [
     team: "Infrastructure",
     location: "Remote",
     type: "Full-time",
-    description: "Keep NexTalk running at 99.99% uptime. Manage Kubernetes clusters, CI/CD pipelines, and monitoring.",
+    description: "Manage Kubernetes clusters, CI/CD pipelines, and monitoring.",
   },
   {
     title: "Technical Writer",

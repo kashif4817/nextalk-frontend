@@ -10,7 +10,6 @@ import {
   Globe,
   Lock,
   Smartphone,
-  Star,
   ChevronDown,
   Github,
   Send,
@@ -25,13 +24,12 @@ import {
   ArrowDown,
   Ghost,
 } from "lucide-react";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import NexTalkLogo from "../components/NexTalkLogo";
 
 const navLinks = [
   { label: "Features", href: "#features" },
   { label: "How it Works", href: "#how-it-works" },
-  { label: "Testimonials", href: "#testimonials" },
   { label: "FAQ", href: "#faq" },
 ];
 
@@ -92,13 +90,6 @@ const featureColorsLight = {
   cyan:    { bg: "bg-cyan-50",    icon: "text-cyan-600",    border: "border-cyan-200" },
 };
 
-const stats = [
-  { value: "10K+", label: "Active Users" },
-  { value: "2M+",  label: "Messages Sent" },
-  { value: "99.9%", label: "Uptime" },
-  { value: "150+", label: "Countries" },
-];
-
 const steps = [
   {
     step: "01",
@@ -117,44 +108,6 @@ const steps = [
     title: "Start chatting",
     description: "Send messages, share files, hop on calls — all in one beautiful interface.",
     icon: Send,
-  },
-];
-
-const testimonials = [
-  {
-    name: "Sarah Chen",
-    role: "Product Manager at Vercel",
-    text: "NexTalk replaced three different tools for us. Real-time messaging, file sharing, and video calls — all in one place. Our team productivity jumped 40%.",
-    avatar: "SC",
-    color: "from-amber-400 to-orange-500",
-  },
-  {
-    name: "Alex Rivera",
-    role: "Staff Engineer at Stripe",
-    text: "The encryption and privacy features are best-in-class. As engineers, we appreciate that NexTalk takes security seriously without making it complicated.",
-    avatar: "AR",
-    color: "from-blue-400 to-indigo-500",
-  },
-  {
-    name: "Priya Sharma",
-    role: "Design Lead at Figma",
-    text: "Finally a chat app with a beautiful interface. The attention to detail is incredible — from smooth animations to thoughtful notification controls.",
-    avatar: "PS",
-    color: "from-emerald-400 to-teal-500",
-  },
-  {
-    name: "Jordan Kim",
-    role: "CTO at Linear",
-    text: "We evaluated a dozen platforms. NexTalk won on encryption, speed, and UX. The developer experience is second to none — setup took under 10 minutes.",
-    avatar: "JK",
-    color: "from-purple-400 to-violet-500",
-  },
-  {
-    name: "Mia Tanaka",
-    role: "Head of Remote at Notion",
-    text: "With a fully distributed team across 12 time zones, async communication is everything. NexTalk's notification controls and message threading are a game-changer.",
-    avatar: "MT",
-    color: "from-rose-400 to-pink-500",
   },
 ];
 
@@ -192,58 +145,9 @@ const FEATURE_PILLS = [
   { icon: Video,       label: "HD Video Calls" },
   { icon: Send,        label: "Instant Delivery" },
   { icon: Bell,        label: "Smart Alerts" },
-  { icon: Star,        label: "4.9 / 5 Rated" },
   { icon: MessageCircle, label: "Direct Messages" },
   { icon: Search,      label: "Message Search" },
 ];
-
-// ─── Animated stat counter (counts up when it scrolls into view) ─────────────
-const StatCounter = ({ value, label, t }) => {
-  const [display, setDisplay] = useState(() => {
-    const m = value.match(/^(\d+(?:\.\d+)?)(.*)$/);
-    return m ? "0" + m[2] : value;
-  });
-  const ref = useRef(null);
-  const ran = useRef(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const m = value.match(/^(\d+(?:\.\d+)?)(.*)$/);
-    if (!m) { setDisplay(value); return; }
-    const num = parseFloat(m[1]);
-    const suffix = m[2];
-    const isFloat = !Number.isInteger(num);
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting || ran.current) return;
-        ran.current = true;
-        const start = performance.now();
-        const dur = 1200;
-        const tick = (now) => {
-          const p = Math.min((now - start) / dur, 1);
-          const e = 1 - Math.pow(1 - p, 3);
-          const cur = e * num;
-          setDisplay((isFloat ? cur.toFixed(1) : Math.floor(cur)) + suffix);
-          if (p < 1) requestAnimationFrame(tick);
-        };
-        requestAnimationFrame(tick);
-      },
-      { threshold: 0.4 }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [value]);
-
-  return (
-    <div ref={ref} className="text-center animate-fade-in-up">
-      <p className="text-3xl sm:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-300 to-amber-500">
-        {display}
-      </p>
-      <p className={`mt-1 text-sm ${t("text-stone-500", "text-stone-400")}`}>{label}</p>
-    </div>
-  );
-};
 
 const Home = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -537,40 +441,6 @@ const Home = () => {
                 <ArrowRight className={`w-4 h-4 group-hover:translate-x-0.5 transition-transform ${t("text-amber-400", "text-amber-600")}`} />
               </Link>
             </div>
-
-            {/* Social proof */}
-            <div className="animate-fade-in-up delay-400 mt-14 flex flex-col sm:flex-row items-center justify-center gap-6 sm:gap-8">
-              <div className="flex items-center gap-3">
-                <div className="flex -space-x-2.5">
-                  {[
-                    { bg: "bg-gradient-to-br from-amber-400 to-orange-500",  letter: "K" },
-                    { bg: "bg-gradient-to-br from-blue-400 to-indigo-500",   letter: "A" },
-                    { bg: "bg-gradient-to-br from-emerald-400 to-teal-500",  letter: "S" },
-                    { bg: "bg-gradient-to-br from-rose-400 to-pink-500",     letter: "R" },
-                    { bg: "bg-gradient-to-br from-purple-400 to-violet-500", letter: "M" },
-                  ].map((u, i) => (
-                    <div
-                      key={i}
-                      className={`w-8 h-8 rounded-full ${u.bg} border-2 flex items-center justify-center ${t("border-stone-950", "border-stone-50")}`}
-                    >
-                      <span className="text-white text-[10px] font-bold">{u.letter}</span>
-                    </div>
-                  ))}
-                </div>
-                <span className={`text-sm ${t("text-stone-400", "text-stone-500")}`}>
-                  <span className={`font-semibold ${t("text-white", "text-stone-900")}`}>10,000+</span> users
-                </span>
-              </div>
-              <div className={`hidden sm:block w-px h-5 ${t("bg-white/10", "bg-stone-300")}`} />
-              <div className="flex items-center gap-1.5">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
-                ))}
-                <span className={`ml-1 text-sm ${t("text-stone-400", "text-stone-500")}`}>
-                  <span className={`font-semibold ${t("text-white", "text-stone-900")}`}>4.9</span>/5 rating
-                </span>
-              </div>
-            </div>
           </div>
 
           {/* ─── Hero App Mockup ─── */}
@@ -795,21 +665,8 @@ const Home = () => {
         </div>
       </section>
 
-      {/* ─── Stats Bar ─── */}
-      <section className={`py-12 border-y ${t("border-white/5", "border-stone-200")}`}>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
-            {stats.map((stat, i) => (
-              <div key={stat.label} className={`delay-${(i + 1) * 100}`}>
-                <StatCounter value={stat.value} label={stat.label} t={t} />
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* ─── Feature Pills Marquee ─── */}
-      <section className={`py-8 border-b ${t("border-white/5", "border-stone-100")}`}>
+      <section className={`py-8 border-y ${t("border-white/5", "border-stone-100")}`}>
         <div className="marquee-mask overflow-hidden">
           <div className="flex animate-marquee-left" style={{ width: "max-content" }}>
             {[...FEATURE_PILLS, ...FEATURE_PILLS].map((pill, i) => (
@@ -931,47 +788,6 @@ const Home = () => {
         </div>
       </section>
 
-      {/* ─── Testimonials — Infinite Marquee ─── */}
-      <section id="testimonials" className="py-20 sm:py-28 overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-14">
-          <div className="max-w-2xl mx-auto text-center">
-            <div className={`inline-flex items-center gap-2 px-3 py-1 border rounded-full mb-4 ${t(
-              "bg-amber-500/10 border-amber-500/20",
-              "bg-amber-50 border-amber-200"
-            )}`}>
-              <span className={`text-xs font-semibold tracking-wide uppercase ${t("text-amber-400", "text-amber-600")}`}>Testimonials</span>
-            </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight">
-              Loved by{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 to-amber-500">
-                thousands
-              </span>
-            </h2>
-            <p className={`mt-4 text-lg ${t("text-stone-400", "text-stone-500")}`}>
-              See why teams are switching to NexTalk.
-            </p>
-          </div>
-        </div>
-
-        {/* Row 1 — scrolls left */}
-        <div className="marquee-mask mb-4">
-          <div className="flex animate-marquee-left" style={{ width: "max-content" }}>
-            {[...testimonials, ...testimonials].map((item, i) => (
-              <TestimonialCard key={i} item={item} t={t} dark={dark} />
-            ))}
-          </div>
-        </div>
-
-        {/* Row 2 — scrolls right (reversed order) */}
-        <div className="marquee-mask">
-          <div className="flex animate-marquee-right" style={{ width: "max-content" }}>
-            {[...[...testimonials].reverse(), ...[...testimonials].reverse()].map((item, i) => (
-              <TestimonialCard key={i} item={item} t={t} dark={dark} />
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* ─── FAQ Section ─── */}
       <section id="faq" className={`py-20 sm:py-28 border-t ${t("border-white/5", "border-stone-200")}`}>
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1046,7 +862,7 @@ const Home = () => {
                 team communication?
               </h2>
               <p className="mt-4 text-lg text-amber-100/80 max-w-xl mx-auto">
-                Join 10,000+ users already chatting on NexTalk. Free forever for small teams.
+                Free forever for small teams.
               </p>
               <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
                 <Link
@@ -1151,33 +967,5 @@ const Home = () => {
     </div>
   );
 };
-
-// ─── Testimonial card used in the marquee ─────────────────────────────────────
-const TestimonialCard = ({ item, t, dark }) => (
-  <div
-    className={`w-[300px] sm:w-[340px] shrink-0 mx-3 border rounded-2xl p-5 transition-all duration-300 hover:scale-[1.02] cursor-default ${t(
-      "bg-stone-900/60 border-white/8 hover:border-white/14",
-      "bg-white border-stone-200 hover:border-stone-300 shadow-sm hover:shadow-md"
-    )}`}
-  >
-    <div className="flex items-center gap-1 mb-4">
-      {[...Array(5)].map((_, i) => (
-        <Star key={i} className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-      ))}
-    </div>
-    <p className={`text-sm leading-relaxed mb-5 ${t("text-stone-300", "text-stone-600")}`}>
-      &ldquo;{item.text}&rdquo;
-    </p>
-    <div className={`flex items-center gap-3 pt-4 border-t ${t("border-white/5", "border-stone-100")}`}>
-      <div className={`w-9 h-9 rounded-full bg-gradient-to-br ${item.color} flex items-center justify-center shrink-0`}>
-        <span className="text-white text-xs font-bold">{item.avatar}</span>
-      </div>
-      <div>
-        <p className={`text-sm font-semibold ${t("text-white", "text-stone-900")}`}>{item.name}</p>
-        <p className={`text-xs ${t("text-stone-500", "text-stone-400")}`}>{item.role}</p>
-      </div>
-    </div>
-  </div>
-);
 
 export default Home;
